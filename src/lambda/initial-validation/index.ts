@@ -1,132 +1,161 @@
-import { S3Event } from 'aws-lambda';
-import { S3Client, GetObjectCommand } from '@aws-sdk/client-s3';
-import { SQSClient, SendMessageCommand } from '@aws-sdk/client-sqs';
-import { DynamoDBClient, PutItemCommand } from '@aws-sdk/client-dynamodb';
+import { DynamoDB } from 'aws-sdk';
+import { APIGatewayProxyEvent, APIGatewayProxyResult } from 'aws-lambda';
+import { v4 as uuidv4 } from 'uuid';
 
-const s3Client = new S3Client({});
-const sqsClient = new SQSClient({});
-const dynamoClient = new DynamoDBClient({});
+const dynamoDB = new DynamoDB.DocumentClient();
 
-export const handler = async (event: S3Event): Promise<any> => {
+interface ValidationResult {
+  isValid: boolean;
+  errors: string[];
+}
+
+interface ClientData {
+  clientName: string;
+  clientType: 'INDIVIDUAL' | 'CORPORATE';
+  contactEmail: string;
+  taxId?: string;
+  registrationNumber?: string;
+  dateOfBirth?: string;
+  address?: {
+    street: string;
+    city: string;
+    state: string;
+    country: string;
+    postalCode: string;
+  };
+}
+
+interface ClientRecord extends ClientData {
+  clientId: string;
+  status: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export const validateClientData = (data: ClientData): ValidationResult => {
+  const errors: string[] = [];
+
+  // Required fields validation
+  if (!data.clientName) errors.push('Client name is required');
+  if (!data.clientType) errors.push('Client type is required');
+  if (!data.contactEmail) errors.push('Contact email is required');
+
+  // Email format validation
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (data.contactEmail && !emailRegex.test(data.contactEmail)) {
+    errors.push('Invalid email format');
+  }
+
+  // Client type specific validation
+  if (data.clientType === 'CORPORATE') {
+    if (!data.registrationNumber) {
+      errors.push('Registration number is required for corporate clients');
+    }
+    if (!data.taxId) {
+      errors.push('Tax ID is required for corporate clients');
+    }
+  } else if (data.clientType === 'INDIVIDUAL') {
+    if (!data.dateOfBirth) {
+      errors.push('Date of birth is required for individual clients');
+    }
+    // Validate date format (YYYY-MM-DD)
+    if (data.dateOfBirth && !/^\d{4}-\d{2}-\d{2}$/.test(data.dateOfBirth)) {
+      errors.push('Invalid date of birth format. Use YYYY-MM-DD');
+    }
+  }
+
+  // Address validation if provided
+  if (data.address) {
+    if (!data.address.street) errors.push('Street address is required');
+    if (!data.address.city) errors.push('City is required');
+    if (!data.address.state) errors.push('State is required');
+    if (!data.address.country) errors.push('Country is required');
+    if (!data.address.postalCode) errors.push('Postal code is required');
+  }
+
+  return {
+    isValid: errors.length === 0,
+    errors
+  };
+};
+
+export const checkDuplicateClient = async (data: ClientData): Promise<boolean> => {
+  const params = {
+    TableName: process.env.CLIENTS_TABLE!,
+    IndexName: 'EmailIndex',
+    KeyConditionExpression: 'contactEmail = :email',
+    ExpressionAttributeValues: {
+      ':email': data.contactEmail
+    }
+  };
+
+  const result = await dynamoDB.query(params).promise();
+  return result.Items && result.Items.length > 0;
+};
+
+export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayProxyResult> => {
   try {
-    const bucket = event.Records[0].s3.bucket.name;
-    const key = decodeURIComponent(event.Records[0].s3.object.key.replace(/\+/g, ' '));
-
-    // Get the file from S3
-    const getObjectCommand = new GetObjectCommand({
-      Bucket: bucket,
-      Key: key,
-    });
-
-    const response = await s3Client.send(getObjectCommand);
-    const fileContent = await response.Body?.transformToString();
-
-    if (!fileContent) {
-      throw new Error('Empty file content');
+    if (!event.body) {
+      return {
+        statusCode: 400,
+        body: JSON.stringify({ message: 'Request body is required' })
+      };
     }
 
-    // Parse and validate the content
-    const validationResult = await validateContent(fileContent);
+    const clientData: ClientData = JSON.parse(event.body);
 
+    // Validate client data
+    const validationResult = validateClientData(clientData);
     if (!validationResult.isValid) {
-      // Store in manual review queue
-      await storeInManualReview({
-        recordId: key,
-        issues: validationResult.issues,
-        content: fileContent,
-      });
       return {
         statusCode: 400,
         body: JSON.stringify({
           message: 'Validation failed',
-          issues: validationResult.issues,
-        }),
+          errors: validationResult.errors
+        })
       };
     }
 
-    // Send to Temenos queue
-    await sendToTemenosQueue(validationResult.transformedData);
+    // Check for duplicate client
+    const isDuplicate = await checkDuplicateClient(clientData);
+    if (isDuplicate) {
+      return {
+        statusCode: 409,
+        body: JSON.stringify({
+          message: 'Client with this email already exists'
+        })
+      };
+    }
+
+    // Store validated client data
+    const timestamp = new Date().toISOString();
+    const clientRecord: ClientRecord = {
+      ...clientData,
+      clientId: uuidv4(),
+      status: 'VALIDATED',
+      createdAt: timestamp,
+      updatedAt: timestamp
+    };
+
+    await dynamoDB.put({
+      TableName: process.env.CLIENTS_TABLE!,
+      Item: clientRecord
+    }).promise();
 
     return {
       statusCode: 200,
       body: JSON.stringify({
-        message: 'File processed successfully',
-        data: validationResult.transformedData,
-      }),
+        message: 'Client data validated successfully',
+        clientId: clientRecord.clientId
+      })
     };
   } catch (error) {
-    console.error('Error processing file:', error);
-    throw error;
-  }
-};
-
-async function validateContent(content: string): Promise<{
-  isValid: boolean;
-  issues?: string[];
-  transformedData?: any;
-}> {
-  // TODO: Implement actual validation logic
-  // This is a placeholder implementation
-  try {
-    const data = JSON.parse(content);
-    
-    // Basic validation
-    const issues: string[] = [];
-    if (!data.customerId) issues.push('Missing customerId');
-    if (!data.name) issues.push('Missing name');
-    if (!data.email) issues.push('Missing email');
-
-    if (issues.length > 0) {
-      return {
-        isValid: false,
-        issues,
-      };
-    }
-
-    // Transform data for Temenos
-    const transformedData = {
-      customerId: data.customerId,
-      name: data.name,
-      email: data.email,
-      // Add more transformations as needed
-    };
-
+    console.error('Error in initial validation:', error);
     return {
-      isValid: true,
-      transformedData,
-    };
-  } catch (error) {
-    return {
-      isValid: false,
-      issues: ['Invalid JSON format'],
+      statusCode: 500,
+      body: JSON.stringify({
+        message: 'Internal server error'
+      })
     };
   }
-}
-
-async function storeInManualReview(data: {
-  recordId: string;
-  issues: string[];
-  content: string;
-}): Promise<void> {
-  const command = new PutItemCommand({
-    TableName: process.env.MANUAL_REVIEW_TABLE_NAME,
-    Item: {
-      RecordId: { S: data.recordId },
-      CreatedAt: { S: new Date().toISOString() },
-      Status: { S: 'PENDING_REVIEW' },
-      Issues: { S: JSON.stringify(data.issues) },
-      Content: { S: data.content },
-    },
-  });
-
-  await dynamoClient.send(command);
-}
-
-async function sendToTemenosQueue(data: any): Promise<void> {
-  const command = new SendMessageCommand({
-    QueueUrl: process.env.TEMENOS_QUEUE_URL,
-    MessageBody: JSON.stringify(data),
-  });
-
-  await sqsClient.send(command);
-} 
+}; 
