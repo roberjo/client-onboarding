@@ -1,0 +1,233 @@
+<svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1200" height="800" fill="#f8f9fa" />
+  
+  <!-- Title -->
+  <text x="600" y="40" font-family="Arial" font-size="24" font-weight="bold" text-anchor="middle">Cloud-Native Customer Onboarding System - Architecture Diagram</text>
+  
+  <!-- AWS Cloud Border -->
+  <rect x="50" y="70" width="1100" height="700" rx="20" ry="20" fill="#f8f9fa" stroke="#232F3E" stroke-width="2" stroke-dasharray="5,5" />
+  <text x="100" y="100" font-family="Arial" font-size="20" font-weight="bold" fill="#232F3E">AWS Cloud</text>
+  
+  <!-- External Systems -->
+  <rect x="20" y="200" width="160" height="80" rx="10" ry="10" fill="#E8E8E8" stroke="#333333" stroke-width="2" />
+  <text x="100" y="240" font-family="Arial" font-size="16" text-anchor="middle" font-weight="bold">Source Files</text>
+  <text x="100" y="260" font-family="Arial" font-size="12" text-anchor="middle">Flat Files</text>
+  
+  <!-- S3 Bucket -->
+  <rect x="250" y="180" width="120" height="120" rx="10" ry="10" fill="#E8F4FA" stroke="#3F8624" stroke-width="2" />
+  <text x="310" y="230" font-family="Arial" font-size="16" text-anchor="middle" font-weight="bold">S3</text>
+  <text x="310" y="250" font-family="Arial" font-size="12" text-anchor="middle">Data Files</text>
+  <text x="310" y="270" font-family="Arial" font-size="12" text-anchor="middle">Storage</text>
+  
+  <!-- Step Functions -->
+  <rect x="500" y="130" width="160" height="80" rx="10" ry="10" fill="#E8F4FA" stroke="#CD2264" stroke-width="2" />
+  <text x="580" y="170" font-family="Arial" font-size="16" text-anchor="middle" font-weight="bold">Step Functions</text>
+  <text x="580" y="190" font-family="Arial" font-size="12" text-anchor="middle">Workflow Orchestration</text>
+  
+  <!-- Lambda Functions -->
+  <!-- File Validator -->
+  <rect x="450" y="260" width="120" height="60" rx="10" ry="10" fill="#E8F4FA" stroke="#F68536" stroke-width="2" />
+  <text x="510" y="290" font-family="Arial" font-size="14" text-anchor="middle" font-weight="bold">Lambda</text>
+  <text x="510" y="310" font-family="Arial" font-size="11" text-anchor="middle">File Validator</text>
+  
+  <!-- Data Transformer -->
+  <rect x="450" y="330" width="120" height="60" rx="10" ry="10" fill="#E8F4FA" stroke="#F68536" stroke-width="2" />
+  <text x="510" y="360" font-family="Arial" font-size="14" text-anchor="middle" font-weight="bold">Lambda</text>
+  <text x="510" y="380" font-family="Arial" font-size="11" text-anchor="middle">Data Transformer</text>
+  
+  <!-- BankPRO Client -->
+  <rect x="450" y="400" width="120" height="60" rx="10" ry="10" fill="#E8F4FA" stroke="#F68536" stroke-width="2" />
+  <text x="510" y="430" font-family="Arial" font-size="14" text-anchor="middle" font-weight="bold">Lambda</text>
+  <text x="510" y="450" font-family="Arial" font-size="11" text-anchor="middle">BankPRO Client</text>
+  
+  <!-- Integrity Checker -->
+  <rect x="450" y="470" width="120" height="60" rx="10" ry="10" fill="#E8F4FA" stroke="#F68536" stroke-width="2" />
+  <text x="510" y="500" font-family="Arial" font-size="14" text-anchor="middle" font-weight="bold">Lambda</text>
+  <text x="510" y="520" font-family="Arial" font-size="11" text-anchor="middle">Integrity Checker</text>
+  
+  <!-- Record Processor -->
+  <rect x="450" y="540" width="120" height="60" rx="10" ry="10" fill="#E8F4FA" stroke="#F68536" stroke-width="2" />
+  <text x="510" y="570" font-family="Arial" font-size="14" text-anchor="middle" font-weight="bold">Lambda</text>
+  <text x="510" y="590" font-family="Arial" font-size="11" text-anchor="middle">Record Processor</text>
+  
+  <!-- SQS Queues -->
+  <rect x="650" y="280" width="120" height="60" rx="10" ry="10" fill="#E8F4FA" stroke="#AD688B" stroke-width="2" />
+  <text x="710" y="310" font-family="Arial" font-size="14" text-anchor="middle" font-weight="bold">SQS</text>
+  <text x="710" y="330" font-family="Arial" font-size="11" text-anchor="middle">Temenos-Inbound</text>
+  
+  <rect x="650" y="350" width="120" height="60" rx="10" ry="10" fill="#E8F4FA" stroke="#AD688B" stroke-width="2" />
+  <text x="710" y="380" font-family="Arial" font-size="14" text-anchor="middle" font-weight="bold">SQS</text>
+  <text x="710" y="400" font-family="Arial" font-size="11" text-anchor="middle">Temenos-Outbound</text>
+  
+  <!-- SNS Topics -->
+  <rect x="650" y="450" width="120" height="120" rx="10" ry="10" fill="#E8F4FA" stroke="#29B5E8" stroke-width="2" />
+  <text x="710" y="480" font-family="Arial" font-size="14" text-anchor="middle" font-weight="bold">SNS</text>
+  <text x="710" y="500" font-family="Arial" font-size="11" text-anchor="middle">Notifications</text>
+  <text x="710" y="520" font-family="Arial" font-size="9" text-anchor="middle">Success</text>
+  <text x="710" y="535" font-family="Arial" font-size="9" text-anchor="middle">Failure</text>
+  <text x="710" y="550" font-family="Arial" font-size="9" text-anchor="middle">Manual Review</text>
+  
+  <!-- External Systems -->
+  <rect x="850" y="280" width="120" height="60" rx="10" ry="10" fill="#E8E8E8" stroke="#333333" stroke-width="2" />
+  <text x="910" y="310" font-family="Arial" font-size="14" text-anchor="middle" font-weight="bold">Temenos</text>
+  <text x="910" y="330" font-family="Arial" font-size="11" text-anchor="middle">Core Banking</text>
+  
+  <rect x="850" y="380" width="120" height="60" rx="10" ry="10" fill="#E8E8E8" stroke="#333333" stroke-width="2" />
+  <text x="910" y="410" font-family="Arial" font-size="14" text-anchor="middle" font-weight="bold">BankPRO</text>
+  <text x="910" y="430" font-family="Arial" font-size="11" text-anchor="middle">Customer System</text>
+  
+  <!-- Data Storage -->
+  <rect x="650" y="600" width="120" height="60" rx="10" ry="10" fill="#E8F4FA" stroke="#3B48CC" stroke-width="2" />
+  <text x="710" y="630" font-family="Arial" font-size="14" text-anchor="middle" font-weight="bold">RDS</text>
+  <text x="710" y="650" font-family="Arial" font-size="11" text-anchor="middle">PostgreSQL</text>
+  
+  <rect x="800" y="600" width="120" height="60" rx="10" ry="10" fill="#E8F4FA" stroke="#4D27AA" stroke-width="2" />
+  <text x="860" y="630" font-family="Arial" font-size="14" text-anchor="middle" font-weight="bold">DynamoDB</text>
+  <text x="860" y="650" font-family="Arial" font-size="11" text-anchor="middle">State & Lookups</text>
+  
+  <!-- Web UI Components -->
+  <rect x="850" y="480" width="120" height="60" rx="10" ry="10" fill="#E8F4FA" stroke="#FF9900" stroke-width="2" />
+  <text x="910" y="510" font-family="Arial" font-size="14" text-anchor="middle" font-weight="bold">API Gateway</text>
+  <text x="910" y="530" font-family="Arial" font-size="11" text-anchor="middle">REST APIs</text>
+  
+  <rect x="1000" y="420" width="120" height="60" rx="10" ry="10" fill="#E8F4FA" stroke="#FF9900" stroke-width="2" />
+  <text x="1060" y="450" font-family="Arial" font-size="14" text-anchor="middle" font-weight="bold">Cognito</text>
+  <text x="1060" y="470" font-family="Arial" font-size="11" text-anchor="middle">Authentication</text>
+  
+  <rect x="1000" y="500" width="120" height="60" rx="10" ry="10" fill="#E8F4FA" stroke="#FF9900" stroke-width="2" />
+  <text x="1060" y="530" font-family="Arial" font-size="14" text-anchor="middle" font-weight="bold">Amplify</text>
+  <text x="1060" y="550" font-family="Arial" font-size="11" text-anchor="middle">Web Hosting</text>
+  
+  <!-- User -->
+  <rect x="1000" y="580" width="120" height="60" rx="10" ry="10" fill="#E8E8E8" stroke="#333333" stroke-width="2" />
+  <text x="1060" y="610" font-family="Arial" font-size="14" text-anchor="middle" font-weight="bold">User</text>
+  <text x="1060" y="630" font-family="Arial" font-size="11" text-anchor="middle">Manual Review</text>
+  
+  <!-- Monitoring -->
+  <rect x="250" y="600" width="280" height="100" rx="10" ry="10" fill="#E8F4FA" stroke="#FF9900" stroke-width="2" />
+  <text x="390" y="630" font-family="Arial" font-size="14" text-anchor="middle" font-weight="bold">CloudWatch</text>
+  <text x="390" y="650" font-family="Arial" font-size="11" text-anchor="middle">Logs & Monitoring</text>
+  <text x="300" y="680" font-family="Arial" font-size="11" text-anchor="middle">X-Ray</text>
+  <text x="390" y="680" font-family="Arial" font-size="11" text-anchor="middle">Metrics</text>
+  <text x="470" y="680" font-family="Arial" font-size="11" text-anchor="middle">Alarms</text>
+  
+  <!-- Connection Lines -->
+  <!-- Source Files to S3 -->
+  <line x1="180" y1="240" x2="250" y2="240" stroke="#666666" stroke-width="2" />
+  <polygon points="245,235 255,240 245,245" fill="#666666" />
+  
+  <!-- S3 to Step Functions -->
+  <line x1="370" y1="210" x2="500" y2="170" stroke="#666666" stroke-width="2" />
+  <polygon points="495,165 505,170 495,175" fill="#666666" />
+  
+  <!-- Step Functions to Lambda Functions -->
+  <line x1="580" y1="210" x2="520" y2="260" stroke="#666666" stroke-width="2" />
+  <polygon points="515,255 525,265 525,255" fill="#666666" />
+  
+  <!-- Step Functions to Data Transformer -->
+  <line x1="580" y1="210" x2="510" y2="330" stroke="#666666" stroke-width="2" stroke-dasharray="5,5" />
+  <polygon points="505,325 515,335 515,325" fill="#666666" />
+  
+  <!-- Step Functions to BankPRO Client -->
+  <line x1="580" y1="210" x2="510" y2="400" stroke="#666666" stroke-width="2" stroke-dasharray="5,5" />
+  <polygon points="505,395 515,405 515,395" fill="#666666" />
+  
+  <!-- Step Functions to Integrity Checker -->
+  <line x1="580" y1="210" x2="510" y2="470" stroke="#666666" stroke-width="2" stroke-dasharray="5,5" />
+  <polygon points="505,465 515,475 515,465" fill="#666666" />
+  
+  <!-- Step Functions to Record Processor -->
+  <line x1="580" y1="210" x2="510" y2="540" stroke="#666666" stroke-width="2" stroke-dasharray="5,5" />
+  <polygon points="505,535 515,545 515,535" fill="#666666" />
+  
+  <!-- Data Transformer to SQS Temenos-Inbound -->
+  <line x1="570" y1="360" x2="650" y2="310" stroke="#666666" stroke-width="2" />
+  <polygon points="645,305 655,315 655,305" fill="#666666" />
+  
+  <!-- SQS Temenos-Inbound to Temenos -->
+  <line x1="770" y1="310" x2="850" y2="310" stroke="#666666" stroke-width="2" />
+  <polygon points="845,305 855,315 845,315" fill="#666666" />
+  
+  <!-- Temenos to SQS Temenos-Outbound -->
+  <line x1="850" y1="330" x2="770" y2="360" stroke="#666666" stroke-width="2" />
+  <polygon points="765,355 775,365 775,355" fill="#666666" />
+  
+  <!-- BankPRO Client to BankPRO -->
+  <line x1="570" y1="430" x2="850" y2="410" stroke="#666666" stroke-width="2" />
+  <polygon points="845,405 855,415 845,415" fill="#666666" />
+  
+  <!-- BankPRO to BankPRO Client -->
+  <line x1="850" y1="400" x2="570" y2="420" stroke="#666666" stroke-width="2" />
+  <polygon points="565,415 575,425 575,415" fill="#666666" />
+  
+  <!-- Integrity Checker to SNS -->
+  <line x1="570" y1="500" x2="650" y2="500" stroke="#666666" stroke-width="2" />
+  <polygon points="645,495 655,505 645,505" fill="#666666" />
+  
+  <!-- Record Processor to RDS -->
+  <line x1="570" y1="570" x2="650" y2="610" stroke="#666666" stroke-width="2" />
+  <polygon points="645,605 655,615 645,615" fill="#666666" />
+  
+  <!-- Record Processor to DynamoDB -->
+  <line x1="570" y1="580" x2="800" y2="620" stroke="#666666" stroke-width="2" />
+  <polygon points="795,615 805,625 795,625" fill="#666666" />
+  
+  <!-- SNS to API Gateway -->
+  <line x1="770" y1="510" x2="850" y2="510" stroke="#666666" stroke-width="2" />
+  <polygon points="845,505 855,515 845,515" fill="#666666" />
+  
+  <!-- API Gateway to Amplify -->
+  <line x1="970" y1="510" x2="1000" y2="520" stroke="#666666" stroke-width="2" />
+  <polygon points="995,515 1005,525 995,525" fill="#666666" />
+  
+  <!-- Cognito to Amplify -->
+  <line x1="1060" y1="480" x2="1060" y2="500" stroke="#666666" stroke-width="2" />
+  <polygon points="1055,495 1065,505 1055,505" fill="#666666" />
+  
+  <!-- Amplify to User -->
+  <line x1="1060" y1="560" x2="1060" y2="580" stroke="#666666" stroke-width="2" />
+  <polygon points="1055,575 1065,585 1055,585" fill="#666666" />
+  
+  <!-- API Gateway to Step Functions (feedback loop) -->
+  <path d="M 910 480 C 850 400 700 300 600 130" stroke="#666666" stroke-width="2" fill="none" stroke-dasharray="5,5" />
+  <polygon points="595,125 605,135 595,135" fill="#666666" />
+  
+  <!-- Lambda to CloudWatch -->
+  <line x1="510" y1="600" x2="450" y2="630" stroke="#666666" stroke-width="2" />
+  <polygon points="445,625 455,635 445,635" fill="#666666" />
+  
+  <!-- Legend -->
+  <rect x="50" y="720" width="1100" height="40" rx="5" ry="5" fill="#F8F9FA" stroke="#333333" stroke-width="1" />
+  
+  <!-- Legend Items -->
+  <rect x="70" y="730" width="20" height="20" fill="#E8F4FA" stroke="#3F8624" stroke-width="2" />
+  <text x="100" y="745" font-family="Arial" font-size="12">Storage</text>
+  
+  <rect x="170" y="730" width="20" height="20" fill="#E8F4FA" stroke="#CD2264" stroke-width="2" />
+  <text x="200" y="745" font-family="Arial" font-size="12">Orchestration</text>
+  
+  <rect x="310" y="730" width="20" height="20" fill="#E8F4FA" stroke="#F68536" stroke-width="2" />
+  <text x="340" y="745" font-family="Arial" font-size="12">Compute</text>
+  
+  <rect x="420" y="730" width="20" height="20" fill="#E8F4FA" stroke="#AD688B" stroke-width="2" />
+  <text x="450" y="745" font-family="Arial" font-size="12">Queues</text>
+  
+  <rect x="520" y="730" width="20" height="20" fill="#E8F4FA" stroke="#29B5E8" stroke-width="2" />
+  <text x="550" y="745" font-family="Arial" font-size="12">Notifications</text>
+  
+  <rect x="650" y="730" width="20" height="20" fill="#E8F4FA" stroke="#3B48CC" stroke-width="2" />
+  <text x="680" y="745" font-family="Arial" font-size="12">Databases</text>
+  
+  <rect x="770" y="730" width="20" height="20" fill="#E8F4FA" stroke="#FF9900" stroke-width="2" />
+  <text x="800" y="745" font-family="Arial" font-size="12">API/Web</text>
+  
+  <rect x="880" y="730" width="20" height="20" fill="#E8E8E8" stroke="#333333" stroke-width="2" />
+  <text x="910" y="745" font-family="Arial" font-size="12">External Systems</text>
+  
+  <line x1="980" y1="740" x2="1020" y2="740" stroke="#666666" stroke-width="2" />
+  <text x="1050" y="745" font-family="Arial" font-size="12">Data Flow</text>
+  
+  <line x1="1100" y1="740" x2="1140" y2="740" stroke="#666666" stroke-width="2" stroke-dasharray="5,5" />
+  <text x="1170" y="745" font-family="Arial" font-size="12">Control Flow</text>
+</svg>
