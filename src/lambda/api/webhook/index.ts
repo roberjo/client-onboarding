@@ -60,7 +60,7 @@ export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayPr
       taskToken,
       output: JSON.stringify({
         status,
-        data: data || {},
+        data: data ?? {},
         receivedAt: new Date().toISOString()
       })
     });

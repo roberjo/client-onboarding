@@ -19,7 +19,13 @@
     "strictPropertyInitialization": false,
     "typeRoots": ["./node_modules/@types"],
     "outDir": "dist",
-    "rootDir": "src"
+    "rootDir": "src",
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "moduleResolution": "node"
   },
-  "exclude": ["node_modules", "cdk.out", "dist"]
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "cdk.out", "dist", "tests"]
 } 

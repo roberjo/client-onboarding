@@ -3,12 +3,28 @@ import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
 import { SFNClient } from '@aws-sdk/client-sfn';
 import { SQSClient } from '@aws-sdk/client-sqs';
 import { SNSClient } from '@aws-sdk/client-sns';
+import { SESClient } from '@aws-sdk/client-ses';
 
 // Mock AWS SDK clients
 export const dynamoDBMock = mockClient(DynamoDBClient);
 export const sfnMock = mockClient(SFNClient);
 export const sqsMock = mockClient(SQSClient);
 export const snsMock = mockClient(SNSClient);
+export const sesMock = mockClient(SESClient);
+
+// Required environment variables
+const requiredEnvVars = [
+  'STATE_MACHINE_ARN',
+  'MANUAL_REVIEW_TABLE',
+  'WEBHOOK_SECRET'
+];
+
+// Validate environment variables
+requiredEnvVars.forEach(envVar => {
+  if (!process.env[envVar]) {
+    throw new Error(`Missing required environment variable: ${envVar}`);
+  }
+});
 
 // Reset all mocks before each test
 beforeEach(() => {
@@ -16,6 +32,12 @@ beforeEach(() => {
   sfnMock.reset();
   sqsMock.reset();
   snsMock.reset();
+  sesMock.reset();
+});
+
+// Clean up after each test
+afterEach(() => {
+  jest.clearAllMocks();
 });
 
 // Mock environment variables

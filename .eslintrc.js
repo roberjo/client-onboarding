@@ -6,7 +6,8 @@ module.exports = {
   ],
   parserOptions: {
     ecmaVersion: 2020,
-    sourceType: 'module'
+    sourceType: 'module',
+    project: './tsconfig.json'
   },
   rules: {
     '@typescript-eslint/explicit-function-return-type': 'off',
@@ -17,6 +18,19 @@ module.exports = {
   },
   env: {
     node: true,
-    jest: true
-  }
+    jest: true,
+    es2020: true
+  },
+  ignorePatterns: ['dist/**/*', 'cdk.out/**/*', 'coverage/**/*'],
+  overrides: [
+    {
+      files: ['**/*.test.ts', '**/*.spec.ts'],
+      env: {
+        jest: true
+      },
+      rules: {
+        '@typescript-eslint/no-explicit-any': 'off'
+      }
+    }
+  ]
 }; 

@@ -59,7 +59,7 @@ export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayPr
         executionId,
         decision,
         reviewer,
-        comments: comments || '',
+        comments: comments ?? '',
         reviewDate: new Date().toISOString()
       }
     });
