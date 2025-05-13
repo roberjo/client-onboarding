@@ -1,6 +1,9 @@
 # Local .terraform directories
 **/.terraform/*
 
+# Local .terraform directories
+**/node_modules/*
+
 # .tfstate files
 *.tfstate
 *.tfstate.*
